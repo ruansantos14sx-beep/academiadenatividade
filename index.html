@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia BrasilFit - Natividade RJ</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: #ffd700;
+        }
+
+        /* Info Section */
+        .info-section {
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card h3 {
+            color: #ff6b6b;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .address {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .phone {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ff6b6b;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #28a745;
+            font-weight: 500;
+        }
+
+        .status.closed {
+            color: #dc3545;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            padding: 2.5rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .reviews-section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-author {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .review-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .review-date {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 3rem 2.5rem;
+            text-align: center;
+            background: #fff;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #ff6b6b;
+            box-shadow: 0 10px 30px rgba(255,107,107,0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 2rem;
+            }
+
+            .reviews-section {
+                padding: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-card, .review-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .info-card:nth-child(2) { animation-delay: 0.1s; }
+        .info-card:nth-child(3) { animation-delay: 0.2s; }
+        .review-card:nth-child(1) { animation-delay: 0.3s; }
+        .review-card:nth-child(2) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-dumbbell"></i> ACADEMIA BRASILFIT</h1>
+            <div class="rating">
+                <span class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </span>
+                5,0 <span style="font-size: 0.9rem; opacity: 0.9;">(3 avaliações)</span>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <div class="info-card">
+                <h3><i class="fas fa-map-marker-alt"></i> Localização</h3>
+                <div class="address">
+                    R. Dep. Fausto de Faria, 8 - Centro<br>
+                    Natividade - RJ, 28380-000
+                </div>
+                <div class="status closed">
+                    <i class="fas fa-clock"></i>
+                    <strong>Fechado</strong> · Abre às 06:00
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3><i class="fas fa-phone"></i> Contato</h3>
+                <a href="tel:+5522999099361" class="phone">
+                    <i class="fas fa-phone"></i>
+                    (22) 99909-9361
+                </a>
+                <br><br>
+                <h3><i class="fas fa-clock"></i> Horário</h3>
+                <div style="color: #666;">
+                    Funciona nos finais de semana<br>
+                    <small>Dia de Tiradentes pode afetar o horário</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <div class="reviews-section">
+            <h2><i class="fas fa-comments"></i> Avaliações dos Clientes</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div>
+                            <div class="review-author">Wânia Barreto</div>
+                            <div class="review-date">11 meses atrás</div>
+                        </div>
+                        <div class="stars" style="font-size: 1rem;">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "Aqui a gente treina com propósito e acompanha cada evolução de perto!"
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div>
+                            <div class="review-author">Mauricio Maciel</div>
+                            <div class="review-date">10 meses atrás</div>
+                        </div>
+                        <div class="stars" style="font-size: 1rem;">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "Ótimos profissionais. Funciona no final de semana. Excelente"
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div>
+                            <div class="review-author">Marcelo Pereira</div>
+                            <div class="review-date">1 mês atrás</div>
+                        </div>
+                        <div class="stars" style="font-size: 1rem;">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        "Excelente academia com ótimo atendimento!"
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2 style="color: #333; margin-bottom: 1rem;">
+                <i class="fas fa-heart"></i> Pronto para transformar seu corpo?
+            </h2>
+            <p style="color: #666; font-size: 1.2rem; margin-bottom: 2rem;">
+                Venha treinar com propósito na melhor academia de Natividade!
+            </p>
+            <div class="cta-buttons">
+                <a href="tel:+5522999099361" class="btn btn-primary">
+                    <i class="fas fa-phone"></i>
+                    Ligar Agora
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=R.+Dep.+Fausto+de+Faria,+8+-+Centro,+Natividade+-+RJ" target="_blank" class="btn btn-secondary">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Ver no Mapa
+                </a>
+                <a href="https://wa.me/5522999099361" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
